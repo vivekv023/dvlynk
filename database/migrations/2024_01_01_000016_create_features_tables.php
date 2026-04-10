@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('features', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->text('description')->nullable();
+            $table->string('category', 50)->default('general');
+            $table->string('icon', 50)->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->integer('sort_order')->default(0);
+            $table->timestamps();
+        });
+
+        Schema::create('plan_features', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('plan_id')->constrained()->onDelete('cascade');
+            $table->foreignId('feature_id')->constrained()->onDelete('cascade');
+            $table->integer('limit')->nullable()->comment('Null means unlimited');
+            $table->boolean('is_enabled')->default(true);
+            $table->timestamps();
+
+            $table->unique(['plan_id', 'feature_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('plan_features');
+        Schema::dropIfExists('features');
+    }
+};

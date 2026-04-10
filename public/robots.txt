@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: {{ url('/') }}/sitemap.xml
+
+# Crawl-delay (optional, be nice to small sites)
+Crawl-delay: 1
+
+# Disallow admin and auth routes
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /cards/
+Disallow: /payment-links/
+Disallow: /appointments/
+Disallow: /products/
+Disallow: /invoices/
+Disallow: /analytics/
+Disallow: /leads/
+Disallow: /profile/
+Disallow: /webhooks/
+Disallow: /referrals/
